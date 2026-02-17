@@ -1,4 +1,5 @@
 import axios from 'axios';
+import Image from 'next/image';
 import React, { useEffect, useState } from 'react';
 
 function ProductList() {
@@ -15,7 +16,21 @@ function ProductList() {
 		<ul>
 			{products &&
 				products.map(product => {
-					return <li key={product.id}>{product.name}</li>;
+					return (
+						<li key={product.id}>
+							<div>
+								{/* <img src="" alt=""></img> */}
+								<Image
+									alt={product.name}
+									src={product.imageUrl}
+									width={250}
+									height={250}
+								></Image>
+							</div>
+							<div>{product.name}</div>
+							<div>{product.price}</div>
+						</li>
+					);
 				})}
 		</ul>
 	);
