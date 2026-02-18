@@ -1,12 +1,13 @@
 import React, { useEffect, useState } from 'react';
 import axios from 'axios';
 import ProductList from '@/components/ProductList';
+import ProductHeader from '@/components/ProductHeader';
 
 function ProductPage() {
-	// 사용하는 상태
+	const headerTitle = '상품 목록 페이지';
 	return (
 		<div>
-			<h1>상품 목록 페이지</h1>
+			<ProductHeader title={headerTitle}></ProductHeader>
 			<ProductList></ProductList>
 		</div>
 	);
